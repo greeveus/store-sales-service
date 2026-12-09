@@ -1,0 +1,118 @@
+{
+  "model_version": "sales-ridge-1.0.0",
+  "trained_at": "2026-12-09T16:22:18+00:00",
+  "trained_through": "2017-08-15",
+  "target": "log1p(sales)",
+  "inverse_transform": "expm1(clip(prediction_log, 0, None))",
+  "features": [
+    "mean7",
+    "mean14",
+    "mean28",
+    "same_dow_4w",
+    "zero_share28",
+    "log_promo",
+    "promo_flag",
+    "dow0",
+    "dow1",
+    "dow2",
+    "dow3",
+    "dow4",
+    "dow5",
+    "dow6",
+    "holiday",
+    "payday",
+    "horizon"
+  ],
+  "business_horizon": 16,
+  "training_horizon": 31,
+  "series_count": 1782,
+  "training": {
+    "windows": 40,
+    "training_rows": 2209680
+  },
+  "data_version": {
+    "train.csv": "99a1b7f4241821df10fa71f23abdd71c634f71f901e3cab1400c0f0c583f862c",
+    "holidays_events.csv": "81a183d6c4d691b57f84a0fde6bbf734a5b3c36a74b97378bf33a592648e2999",
+    "test.csv": "087ec1ecec76dbba9ea2adb48b8b2fd527c7c59adb82b0dfb9f6f82739400d26"
+  },
+  "source_rows": 3000888,
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "scipy": "1.18.1"
+  },
+  "evaluations": {
+    "validation": {
+      "start": "2017-06-15",
+      "end": "2017-07-15",
+      "training": {
+        "windows": 36,
+        "training_rows": 1988712
+      },
+      "metrics": {
+        "zero": {
+          "rmsle_31": 4.411449786430281,
+          "rmsle_16": 4.380675325766179,
+          "wape": 1.0
+        },
+        "weekly": {
+          "rmsle_31": 0.5232183721273307,
+          "rmsle_16": 0.5214643274835412,
+          "wape": 0.15980708893938386
+        },
+        "mean28": {
+          "rmsle_31": 0.4719233206574827,
+          "rmsle_16": 0.4772102035146686,
+          "wape": 0.24468773247831352
+        },
+        "ridge": {
+          "rmsle_31": 0.4208304881485359,
+          "rmsle_16": 0.4204823919260954,
+          "wape": 0.19495649203379645
+        }
+      },
+      "best_baseline": "mean28",
+      "rmsle_improvement": 0.10826511484485313
+    },
+    "test": {
+      "start": "2017-07-16",
+      "end": "2017-08-15",
+      "training": {
+        "windows": 38,
+        "training_rows": 2099196
+      },
+      "metrics": {
+        "zero": {
+          "rmsle_31": 4.414832812883511,
+          "rmsle_16": 4.410732940882259,
+          "wape": 1.0
+        },
+        "weekly": {
+          "rmsle_31": 0.5834426230668974,
+          "rmsle_16": 0.5269187364232011,
+          "wape": 0.1686335849258094
+        },
+        "mean28": {
+          "rmsle_31": 0.517908438315241,
+          "rmsle_16": 0.47347934037785366,
+          "wape": 0.21985320859934568
+        },
+        "ridge": {
+          "rmsle_31": 0.4808044356857025,
+          "rmsle_16": 0.4301057771967983,
+          "wape": 0.1791613549890994
+        }
+      },
+      "best_baseline": "mean28",
+      "rmsle_improvement": 0.07164201214839827
+    }
+  },
+  "evaluation_note": "Метрики получены до финального переобучения: отдельные исторические окна из ПР-3. У Kaggle test.csv нет sales; он используется только как план промо.",
+  "acceptance": {
+    "rmsle_limit": 0.55,
+    "minimum_gain": 0.03,
+    "passed": true
+  }
+}
